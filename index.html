@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechHub Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#dcdcdc;
+}
+
+/* Header */
+header{
+    background:#00aeff;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+.cart{
+    text-align:right;
+}
+
+#cartList{
+    list-style:none;
+    margin-top:10px;
+}
+
+/* Hero */
+.hero{
+    background:#cfe2ff;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* Products */
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:30px;
+}
+
+.card{
+    width:280px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    text-align:center;
+    padding:20px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:180px;
+    height:220px;
+    object-fit:contain;
+}
+
+.price{
+    color:crimson;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin:5px;
+    font-weight:bold;
+}
+
+.cart-btn{
+    background:orange;
+    color:white;
+}
+
+.buy-btn{
+    background:aqua;
+}
+
+.clear-btn{
+    background:red;
+    color:white;
+}
+
+section{
+    padding:40px;
+}
+
+#about,
+#contact{
+    background:white;
+    margin:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+#orderForm{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:25px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.4);
+    z-index:1000;
+}
+
+#orderForm input,
+#orderForm textarea,
+#orderForm select{
+    width:100%;
+    padding:8px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="cart">
+
+<h2>🛒 Shopping Cart</h2>
+
+<p><strong>Items:</strong></p>
+
+<ul id="cartList"></ul>
+
+<h3>Total: $<span id="total">0.00</span></h3>
+
+<button class="clear-btn" onclick="clearCart()">
+Clear Cart
+</button>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>Welcome to TechHub Store</h1>
+
+<p>Find your favorite smartphone today!</p>
+
+</section>
+
+<div class="container">
+
+<!-- Phone Brands -->
+<div class="card">
+
+<img src="Mobile-Phone-Company-Logos-1.png" alt="Brands">
+
+<h2>Phone Brands</h2>
+
+<p>📱 TECNO</p>
+<p>📱 Apple</p>
+<p>📱 Realme</p>
+<p>📱 Vivo</p>
+<p>📱 Infinix</p>
+<p>📱 Redmi</p>
+
+</div>
+
+<!-- TECNO -->
+<div class="card">
+
+<h2>TECNO Spark 30</h2>
+
+<img src="tech.webp" alt="TECNO">
+
+<p class="price"><strong>Price: $122</strong></p>
+
+<p>
+The TECNO Spark 30 has a large HD+ display,
+AI camera, fast processor,
+and long-lasting battery.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+<!-- iPhone -->
+<div class="card">
+
+<h2>iPhone 17</h2>
+
+<img src="OIP9.webp" alt="iPhone 17">
+
+<p class="price"><strong>Price: $799</strong></p>
+
+<p>
+Super Retina XDR display,
+powerful processor,
+excellent cameras,
+and premium design.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+<!-- Realme -->
+<div class="card">
+
+<h2>Realme C33</h2>
+
+<img src="c33.avif" alt="Realme">
+
+<p class="price"><strong>Price: $121</strong></p>
+
+<p>
+50MP AI Camera,
+6.5-inch display,
+5000mAh battery,
+sleek design.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+<!-- Vivo -->
+<div class="card">
+
+<h2>Vivo V50</h2>
+
+<img src="v50.png" alt="Vivo">
+
+<p class="price"><strong>Price: $110</strong></p>
+
+<p>
+AMOLED display,
+fast charging,
+smooth performance,
+great cameras.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+<!-- Infinix -->
+<div class="card">
+
+<h2>Infinix</h2>
+
+<img src="infinix.webp" alt="Infinix">
+
+<p class="price"><strong>Price: $115</strong></p>
+
+<p>
+Stylish design,
+AI camera,
+strong performance,
+long battery life.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+<!-- Redmi -->
+<div class="card">
+
+<h2>Redmi</h2>
+
+<img src="Redmi-12-design-1.jpg" alt="Redmi">
+
+<p class="price"><strong>Price: $110</strong></p>
+
+<p>
+Reliable performance,
+large display,
+excellent battery,
+great value.
+</p>
+
+<button class="cart-btn" onclick="addToCart(this)">
+🛒 Add to Cart
+</button>
+
+<button class="buy-btn" onclick="buyProduct()">
+⚡ Buy Now
+</button>
+
+</div>
+
+</div>
+<!-- =========================
+     ABOUT SECTION
+========================= -->
+<section id="about">
+
+<h1>About Us</h1>
+
+<p>
+TechHub Store is your trusted online smartphone shop.
+We offer affordable and high-quality phones from leading brands
+such as TECNO, Apple, Realme, Vivo, Infinix, and Redmi.
+
+Our goal is to provide excellent customer service,
+competitive prices, and reliable products for students,
+professionals, and families.
+</p>
+
+</section>
+
+<!-- =========================
+     CONTACT SECTION
+========================= -->
+<section id="contact">
+
+<h1>Contact Us</h1>
+
+<p>📧 Email:lovelyjoy@email.com</p>
+
+<p>📱 Phone: +63 9484531495</p>
+
+<p>📍 Address: South Cotabato, Philippines</p>
+
+</section>
+
+<!-- =========================
+     ORDER FORM
+========================= -->
+<div id="orderForm">
+
+<h2>🛒 Order Form</h2>
+
+<label>Full Name</label><br>
+<input type="text" id="name" placeholder="Enter your full name">
+<br><br>
+
+<label>Phone Number</label><br>
+<input type="text" id="phone" placeholder="09XXXXXXXXX">
+<br><br>
+
+<label>Delivery Address</label><br>
+<textarea id="address" rows="4" placeholder="Enter your complete address"></textarea>
+<br><br>
+
+<label>Payment Method</label><br>
+
+<select id="payment">
+    <option>Cash on Delivery</option>
+    <option>GCash</option>
+    <option>Bank Transfer</option>
+</select>
+
+<br><br>
+
+<button
+style="background:green;color:white;"
+onclick="submitOrder()">
+Place Order
+</button>
+
+<button
+style="background:red;color:white;"
+onclick="closeForm()">
+Cancel
+</button>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
+
+let total = 0;
+
+// ADD TO CART
+function addToCart(button){
+
+    let card = button.parentElement;
+
+    let productName = card.querySelector("h2").innerText;
+
+    let priceText = card.querySelector(".price strong").innerText;
+
+    let price = Number(priceText.replace("Price: $",""));
+
+    let item = document.createElement("li");
+
+    item.textContent = productName + " - $" + price.toFixed(2);
+
+    document.getElementById("cartList").appendChild(item);
+
+    total += price;
+
+    document.getElementById("total").innerText = total.toFixed(2);
+
+}
+
+// CLEAR CART
+function clearCart(){
+
+    document.getElementById("cartList").innerHTML="";
+
+    total=0;
+
+    document.getElementById("total").innerText="0.00";
+
+}
+
+// OPEN ORDER FORM
+function buyProduct(){
+
+    document.getElementById("orderForm").style.display="block";
+
+}
+// CLOSE ORDER FORM
+function closeForm(){
+
+    document.getElementById("orderForm").style.display="none";
+
+}
+
+// PLACE ORDER
+function submitOrder(){
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let payment = document.getElementById("payment").value;
+
+    if(name === "" || phone === "" || address === ""){
+
+        alert("❌ Please complete the order form.");
+
+        return;
+
+    }
+
+    alert(
+        "✅ Order Successful!\n\n" +
+        "Customer: " + name +
+        "\nPhone: " + phone +
+        "\nAddress: " + address +
+        "\nPayment: " + payment +
+        "\n\nThank you for shopping at TechHub Store!"
+    );
+
+    // Reset the form
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("payment").selectedIndex = 0;
+
+    // Close the form
+    closeForm();
+
+    // Clear the shopping cart
+    clearCart();
+
+}
+
+</script>
+
+</body>
+</html>
